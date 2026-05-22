@@ -13,6 +13,7 @@ dependencies {
     implementation(project(":core:navigation"))
     implementation(project(":core:network"))
     implementation(project(":core:design"))
+    implementation(project(":core:ui"))
 
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
