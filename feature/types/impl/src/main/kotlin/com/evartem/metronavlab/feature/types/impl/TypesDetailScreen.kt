@@ -10,15 +10,25 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
 fun TypesDetailScreen(
-    typeId: Int,
+    viewModel: TypeDetailViewModel,
     onBack: () -> Unit,
     onOpenPokemon: (Int) -> Unit,
 ) {
+    val state by viewModel.collectUiState()
+
+    viewModel.HandleUIEffects { effect ->
+        when (effect) {
+            TypeDetailUIEffect.NavigateBack -> onBack()
+            is TypeDetailUIEffect.NavigateToPokemon -> onOpenPokemon(effect.pokemonId)
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -26,12 +36,13 @@ fun TypesDetailScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text("Type detail, id=$typeId")
-        Button(onClick = { onOpenPokemon(1) }) {
+        Text("Type detail, id=${state.typeId}")
+        Button(onClick = { viewModel.onUIAction(TypeDetailUIAction.OpenPokemonTapped(1)) }) {
             Text("Show pokemon #1")
         }
-        Button(onClick = onBack) {
+        Button(onClick = { viewModel.onUIAction(TypeDetailUIAction.BackTapped) }) {
             Text("Back")
         }
     }
 }
+

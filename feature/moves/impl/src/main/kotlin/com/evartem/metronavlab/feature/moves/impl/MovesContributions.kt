@@ -16,8 +16,11 @@ import dev.zacsweers.metro.StringKey
 interface MovesContributions {
     @Provides
     @IntoSet
-    fun provideMovesEntries(navigator: Navigator): EntryProviderInstaller =
-        movesEntries(navigator)
+    fun provideMovesEntries(
+        navigator: Navigator,
+        listVmProvider: () -> MovesListViewModel,
+        detailVmFactory: MoveDetailViewModel.Factory,
+    ): EntryProviderInstaller = movesEntries(navigator, listVmProvider, detailVmFactory)
 
     @Provides
     @IntoSet
@@ -29,3 +32,4 @@ interface MovesContributions {
     fun provideMovesHeader(state: MovesSearchState): @Composable () -> Unit =
         { MovesSearchHeader(state) }
 }
+

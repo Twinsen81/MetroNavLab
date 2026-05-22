@@ -16,8 +16,11 @@ import dev.zacsweers.metro.StringKey
 interface TypesContributions {
     @Provides
     @IntoSet
-    fun provideTypesEntries(navigator: Navigator): EntryProviderInstaller =
-        typesEntries(navigator)
+    fun provideTypesEntries(
+        navigator: Navigator,
+        listVmProvider: () -> TypesListViewModel,
+        detailVmFactory: TypeDetailViewModel.Factory,
+    ): EntryProviderInstaller = typesEntries(navigator, listVmProvider, detailVmFactory)
 
     @Provides
     @IntoSet
@@ -29,3 +32,4 @@ interface TypesContributions {
     fun provideTypesHeader(state: TypesSearchState): @Composable () -> Unit =
         { TypesSearchHeader(state) }
 }
+

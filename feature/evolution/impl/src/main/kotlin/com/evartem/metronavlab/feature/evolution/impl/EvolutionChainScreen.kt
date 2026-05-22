@@ -10,14 +10,23 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
 fun EvolutionChainScreen(
-    speciesId: Int,
+    viewModel: EvolutionChainViewModel,
     onBack: () -> Unit,
 ) {
+    val state by viewModel.collectUiState()
+
+    viewModel.HandleUIEffects { effect ->
+        when (effect) {
+            EvolutionChainUIEffect.NavigateBack -> onBack()
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -25,9 +34,10 @@ fun EvolutionChainScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text("Evolution chain for species #$speciesId")
-        Button(onClick = onBack) {
+        Text("Evolution chain for species #${state.speciesId}")
+        Button(onClick = { viewModel.onUIAction(EvolutionChainUIAction.BackTapped) }) {
             Text("Back")
         }
     }
 }
+

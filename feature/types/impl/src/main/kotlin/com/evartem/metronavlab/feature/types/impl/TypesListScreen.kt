@@ -14,7 +14,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun TypesListScreen(onOpenType: (Int) -> Unit) {
+fun TypesListScreen(
+    viewModel: TypesListViewModel,
+    onOpenType: (Int) -> Unit,
+) {
+    viewModel.HandleUIEffects { effect ->
+        when (effect) {
+            is TypesListUIEffect.NavigateToTypeDetail -> onOpenType(effect.typeId)
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -23,8 +32,9 @@ fun TypesListScreen(onOpenType: (Int) -> Unit) {
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text("Types list (placeholder)")
-        Button(onClick = { onOpenType(1) }) {
+        Button(onClick = { viewModel.onUIAction(TypesListUIAction.OpenTypeTapped(1)) }) {
             Text("Open type #1")
         }
     }
 }
+

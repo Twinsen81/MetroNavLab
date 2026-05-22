@@ -11,6 +11,9 @@ import dev.zacsweers.metro.Provides
 interface EvolutionContributions {
     @Provides
     @IntoSet
-    fun provideEvolutionEntries(navigator: Navigator): EntryProviderInstaller =
-        evolutionEntries(navigator)
+    fun provideEvolutionEntries(
+        navigator: Navigator,
+        vmFactory: EvolutionChainViewModel.Factory,
+    ): EntryProviderInstaller = evolutionEntries(navigator, vmFactory)
 }
+

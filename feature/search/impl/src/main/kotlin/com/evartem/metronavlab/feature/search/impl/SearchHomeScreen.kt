@@ -15,10 +15,19 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun SearchHomeScreen(
+    viewModel: SearchHomeViewModel,
     onFindPokemon: (Int) -> Unit,
     onFindMove: (Int) -> Unit,
     onFindType: (Int) -> Unit,
 ) {
+    viewModel.HandleUIEffects { effect ->
+        when (effect) {
+            is SearchHomeUIEffect.NavigateToPokemon -> onFindPokemon(effect.pokemonId)
+            is SearchHomeUIEffect.NavigateToMove -> onFindMove(effect.moveId)
+            is SearchHomeUIEffect.NavigateToType -> onFindType(effect.typeId)
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -27,14 +36,15 @@ fun SearchHomeScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text("Search across pokemon, moves, and types")
-        Button(onClick = { onFindPokemon(1) }) {
+        Button(onClick = { viewModel.onUIAction(SearchHomeUIAction.FindPokemonTapped(1)) }) {
             Text("Find Pokémon #1")
         }
-        Button(onClick = { onFindMove(1) }) {
+        Button(onClick = { viewModel.onUIAction(SearchHomeUIAction.FindMoveTapped(1)) }) {
             Text("Find Move #1")
         }
-        Button(onClick = { onFindType(1) }) {
+        Button(onClick = { viewModel.onUIAction(SearchHomeUIAction.FindTypeTapped(1)) }) {
             Text("Find Type #1")
         }
     }
 }
+

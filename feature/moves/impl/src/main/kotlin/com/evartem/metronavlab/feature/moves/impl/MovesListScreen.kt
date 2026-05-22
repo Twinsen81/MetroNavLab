@@ -14,7 +14,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun MovesListScreen(onOpenMove: (Int) -> Unit) {
+fun MovesListScreen(
+    viewModel: MovesListViewModel,
+    onOpenMove: (Int) -> Unit,
+) {
+    viewModel.HandleUIEffects { effect ->
+        when (effect) {
+            is MovesListUIEffect.NavigateToMoveDetail -> onOpenMove(effect.moveId)
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -23,8 +32,9 @@ fun MovesListScreen(onOpenMove: (Int) -> Unit) {
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text("Moves list (placeholder)")
-        Button(onClick = { onOpenMove(1) }) {
+        Button(onClick = { viewModel.onUIAction(MovesListUIAction.OpenMoveTapped(1)) }) {
             Text("Open move #1")
         }
     }
 }
+

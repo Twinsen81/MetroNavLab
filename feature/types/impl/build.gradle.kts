@@ -12,6 +12,7 @@ dependencies {
     implementation(project(":feature:pokedex:api"))
     implementation(project(":core:navigation"))
     implementation(project(":core:design"))
+    implementation(project(":core:ui"))
 
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)

@@ -16,8 +16,10 @@ import dev.zacsweers.metro.StringKey
 interface SearchContributions {
     @Provides
     @IntoSet
-    fun provideSearchEntries(navigator: Navigator): EntryProviderInstaller =
-        searchEntries(navigator)
+    fun provideSearchEntries(
+        navigator: Navigator,
+        homeVmProvider: () -> SearchHomeViewModel,
+    ): EntryProviderInstaller = searchEntries(navigator, homeVmProvider)
 
     @Provides
     @IntoSet
@@ -29,3 +31,4 @@ interface SearchContributions {
     fun provideSearchHeader(state: SearchSearchState): @Composable () -> Unit =
         { SearchSearchHeader(state) }
 }
+
