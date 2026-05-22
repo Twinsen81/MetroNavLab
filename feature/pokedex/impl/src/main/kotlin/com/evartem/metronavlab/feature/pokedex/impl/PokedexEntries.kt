@@ -2,12 +2,12 @@ package com.evartem.metronavlab.feature.pokedex.impl
 
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
-import androidx.compose.runtime.remember
 import androidx.navigation3.runtime.metadata
 import com.evartem.metronavlab.core.navigation.EntryProviderInstaller
 import com.evartem.metronavlab.core.navigation.NAV_BAR
 import com.evartem.metronavlab.core.navigation.Navigator
 import com.evartem.metronavlab.core.navigation.SHARED_HEADER_KEY
+import com.evartem.metronavlab.core.ui.mvi.rememberMetroViewModel
 import com.evartem.metronavlab.feature.evolution.api.EvolutionChain
 import com.evartem.metronavlab.feature.moves.api.MovesDetail
 import com.evartem.metronavlab.feature.pokedex.api.PokedexDetail
@@ -17,8 +17,8 @@ import com.evartem.metronavlab.feature.types.api.TypesDetail
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 fun pokedexEntries(
     navigator: Navigator,
-    presenter: PokedexPresenter,
-    detailFactory: PokemonDetailPresenter.Factory,
+    listVmProvider: () -> PokedexListViewModel,
+    detailVmFactory: PokemonDetailViewModel.Factory,
 ): EntryProviderInstaller = {
     entry<PokedexList>(
         metadata = metadata {
@@ -28,8 +28,9 @@ fun pokedexEntries(
             detailPlaceholder = { PlaceholderPane() },
         ),
     ) {
+        val vm = rememberMetroViewModel { listVmProvider() }
         PokedexListScreen(
-            presenter = presenter,
+            viewModel = vm,
             onOpenDetail = { id -> navigator.goTo(PokedexDetail(pokemonId = id)) },
         )
     }
@@ -39,9 +40,11 @@ fun pokedexEntries(
             put(SHARED_HEADER_KEY, "pokedex-header")
         } + ListDetailSceneStrategy.detailPane(),
     ) { key ->
-        val detailPresenter = remember(key.pokemonId) { detailFactory.create(key.pokemonId) }
+        val vm = rememberMetroViewModel(key = "pokedex-detail-${key.pokemonId}") {
+            detailVmFactory.create(pokemonId = key.pokemonId)
+        }
         PokedexDetailScreen(
-            presenter = detailPresenter,
+            viewModel = vm,
             onBack = { navigator.goBack() },
             onOpenMove = { id -> navigator.goTo(MovesDetail(moveId = id)) },
             onOpenType = { id -> navigator.goTo(TypesDetail(typeId = id)) },

@@ -17,38 +17,50 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.evartem.metronavlab.core.ui.ErrorState
 import com.evartem.metronavlab.core.ui.LoadingState
 import com.evartem.metronavlab.core.ui.RemoteImage
-import kotlinx.coroutines.launch
+import com.evartem.metronavlab.core.ui.mvi.internalEffectInUILayerError
 
 @Composable
 fun PokedexListScreen(
-    presenter: PokedexPresenter,
+    viewModel: PokedexListViewModel,
     onOpenDetail: (Int) -> Unit,
 ) {
-    LaunchedEffect(Unit) { presenter.load() }
+    val state by viewModel.collectUiState()
 
-    val state = presenter.state
-    val scope = rememberCoroutineScope()
+    LaunchedEffect(viewModel) {
+        viewModel.onUIAction(PokedexListUIAction.LoadRequested)
+    }
+
+    viewModel.HandleUIEffects { effect ->
+        when (effect) {
+            is PokedexListUIEffect.NavigateToDetail -> onOpenDetail(effect.pokemonId)
+            is PokedexListInternalEffect -> internalEffectInUILayerError(effect)
+        }
+    }
+
     val modifier = Modifier
         .fillMaxSize()
         .windowInsetsPadding(WindowInsets.safeDrawing)
 
-    when (state) {
-        PokedexPresenter.State.Loading -> LoadingState(modifier)
-        is PokedexPresenter.State.Error -> ErrorState(
-            message = state.message,
+    when (val current = state) {
+        PokedexListUIState.Loading -> LoadingState(modifier)
+        is PokedexListUIState.Error -> ErrorState(
+            message = current.message,
             modifier = modifier,
-            onRetry = { scope.launch { presenter.load() } },
+            onRetry = { viewModel.onUIAction(PokedexListUIAction.RetryTapped) },
         )
-        is PokedexPresenter.State.Success -> LazyColumn(modifier) {
-            items(state.items, key = { it.id }) { item ->
-                PokemonRow(item, onClick = { onOpenDetail(item.id) })
+        is PokedexListUIState.Success -> LazyColumn(modifier) {
+            items(current.items, key = { it.id }) { item ->
+                PokemonRow(
+                    item = item,
+                    onClick = { viewModel.onUIAction(PokedexListUIAction.RowTapped(item.id)) },
+                )
             }
         }
     }
@@ -56,7 +68,7 @@ fun PokedexListScreen(
 
 @Composable
 private fun PokemonRow(
-    item: PokedexPresenter.PokemonListItem,
+    item: PokedexListItem,
     onClick: () -> Unit,
 ) {
     Row(

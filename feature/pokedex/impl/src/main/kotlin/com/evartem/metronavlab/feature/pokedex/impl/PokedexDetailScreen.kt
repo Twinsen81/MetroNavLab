@@ -22,46 +22,58 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import com.evartem.metronavlab.core.ui.ErrorState
 import com.evartem.metronavlab.core.ui.LoadingState
 import com.evartem.metronavlab.core.ui.RemoteImage
-import kotlinx.coroutines.launch
+import com.evartem.metronavlab.core.ui.mvi.internalEffectInUILayerError
 
 @Composable
 fun PokedexDetailScreen(
-    presenter: PokemonDetailPresenter,
+    viewModel: PokemonDetailViewModel,
     onBack: () -> Unit,
     onOpenMove: (Int) -> Unit,
     onOpenType: (Int) -> Unit,
     onOpenEvolution: (Int) -> Unit,
 ) {
-    LaunchedEffect(presenter) { presenter.load() }
+    val state by viewModel.collectUiState()
 
-    val scope = rememberCoroutineScope()
-    val state = presenter.state
+    LaunchedEffect(viewModel) {
+        viewModel.onUIAction(PokemonDetailUIAction.LoadRequested)
+    }
+
+    viewModel.HandleUIEffects { effect ->
+        when (effect) {
+            PokemonDetailUIEffect.NavigateBack -> onBack()
+            is PokemonDetailUIEffect.NavigateToMove -> onOpenMove(effect.moveId)
+            is PokemonDetailUIEffect.NavigateToType -> onOpenType(effect.typeId)
+            is PokemonDetailUIEffect.NavigateToEvolution -> onOpenEvolution(effect.speciesId)
+            is PokemonDetailInternalEffect -> internalEffectInUILayerError(effect)
+        }
+    }
+
     val modifier = Modifier
         .fillMaxSize()
         .windowInsetsPadding(WindowInsets.safeDrawing)
 
     AnimatedContent(targetState = state, label = "pokemon-detail") { current ->
         when (current) {
-            PokemonDetailPresenter.State.Loading -> LoadingState(modifier)
-            is PokemonDetailPresenter.State.Error -> ErrorState(
+            PokemonDetailUIState.Loading -> LoadingState(modifier)
+            is PokemonDetailUIState.Error -> ErrorState(
                 message = current.message,
                 modifier = modifier,
-                onRetry = { scope.launch { presenter.load() } },
+                onRetry = { viewModel.onUIAction(PokemonDetailUIAction.RetryTapped) },
             )
-            is PokemonDetailPresenter.State.Success -> SuccessContent(
+            is PokemonDetailUIState.Success -> SuccessContent(
                 pokemon = current.pokemon,
                 modifier = modifier,
-                onBack = onBack,
-                onOpenMove = onOpenMove,
-                onOpenType = onOpenType,
-                onOpenEvolution = onOpenEvolution,
+                onBackTapped = { viewModel.onUIAction(PokemonDetailUIAction.BackTapped) },
+                onMoveTapped = { id -> viewModel.onUIAction(PokemonDetailUIAction.OpenMoveTapped(id)) },
+                onTypeTapped = { id -> viewModel.onUIAction(PokemonDetailUIAction.OpenTypeTapped(id)) },
+                onEvolutionTapped = { id -> viewModel.onUIAction(PokemonDetailUIAction.OpenEvolutionTapped(id)) },
             )
         }
     }
@@ -69,12 +81,12 @@ fun PokedexDetailScreen(
 
 @Composable
 private fun SuccessContent(
-    pokemon: PokemonDetailPresenter.PokemonDetail,
+    pokemon: PokemonDetail,
     modifier: Modifier,
-    onBack: () -> Unit,
-    onOpenMove: (Int) -> Unit,
-    onOpenType: (Int) -> Unit,
-    onOpenEvolution: (Int) -> Unit,
+    onBackTapped: () -> Unit,
+    onMoveTapped: (Int) -> Unit,
+    onTypeTapped: (Int) -> Unit,
+    onEvolutionTapped: (Int) -> Unit,
 ) {
     Column(
         modifier = modifier
@@ -121,16 +133,16 @@ private fun SuccessContent(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            OutlinedButton(onClick = { onOpenMove(1) }) {
+            OutlinedButton(onClick = { onMoveTapped(1) }) {
                 Text("Go to move #1")
             }
-            OutlinedButton(onClick = { onOpenType(1) }) {
+            OutlinedButton(onClick = { onTypeTapped(1) }) {
                 Text("View type #1")
             }
-            OutlinedButton(onClick = { onOpenEvolution(1) }) {
+            OutlinedButton(onClick = { onEvolutionTapped(1) }) {
                 Text("View evolution")
             }
-            Button(onClick = onBack) {
+            Button(onClick = onBackTapped) {
                 Text("Back")
             }
         }
