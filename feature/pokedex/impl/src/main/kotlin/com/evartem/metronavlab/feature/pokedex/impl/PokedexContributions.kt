@@ -19,7 +19,8 @@ interface PokedexContributions {
     fun providePokedexEntries(
         navigator: Navigator,
         presenter: PokedexPresenter,
-    ): EntryProviderInstaller = pokedexEntries(navigator, presenter)
+        detailFactory: PokemonDetailPresenter.Factory,
+    ): EntryProviderInstaller = pokedexEntries(navigator, presenter, detailFactory)
 
     @Provides
     @IntoSet
