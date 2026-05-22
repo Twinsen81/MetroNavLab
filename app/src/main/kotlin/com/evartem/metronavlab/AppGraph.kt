@@ -7,6 +7,10 @@ import com.evartem.metronavlab.core.navigation.EntryProviderInstaller
 import com.evartem.metronavlab.core.navigation.Navigator
 import com.evartem.metronavlab.core.network.PokeApiService
 import com.evartem.metronavlab.core.network.PokeApiServiceFactory
+import com.evartem.metronavlab.core.ui.mvi.AndroidLogCoreLogger
+import com.evartem.metronavlab.core.ui.mvi.CoreLogger
+import com.evartem.metronavlab.core.ui.mvi.MviConfig
+import com.evartem.metronavlab.core.ui.mvi.StaticMviConfig
 import com.evartem.metronavlab.feature.pokedex.api.PokedexList
 import dev.zacsweers.metro.DependencyGraph
 import dev.zacsweers.metro.Multibinds
@@ -40,4 +44,12 @@ interface AppGraph {
     @Provides
     @Named("startRoute")
     fun provideStartRoute(): NavKey = PokedexList
+
+    @Provides
+    @SingleIn(AppScope::class)
+    fun provideCoreLogger(): CoreLogger = AndroidLogCoreLogger()
+
+    @Provides
+    @SingleIn(AppScope::class)
+    fun provideMviConfig(): MviConfig = StaticMviConfig
 }

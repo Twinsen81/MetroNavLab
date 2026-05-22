@@ -36,6 +36,7 @@ dependencies {
     implementation(project(":core:design"))
     implementation(project(":core:navigation"))
     implementation(project(":core:network"))
+    implementation(project(":core:ui"))
     implementation(project(":feature:pokedex:api"))
     implementation(project(":feature:pokedex:impl"))
     implementation(project(":feature:moves:api"))

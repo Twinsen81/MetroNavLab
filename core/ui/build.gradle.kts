@@ -11,5 +11,7 @@ dependencies {
     api(libs.compose.material3)
     api(libs.compose.ui)
     api(libs.coil.compose)
+    api(libs.lifecycle.viewmodel)
+    api(libs.lifecycle.vm.compose)
     implementation(libs.coil.network.okhttp)
 }
