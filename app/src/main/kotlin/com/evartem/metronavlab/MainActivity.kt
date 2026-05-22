@@ -9,6 +9,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.Surface
+import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
+import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
@@ -23,6 +25,7 @@ import com.evartem.metronavlab.feature.moves.api.MovesList
 import com.evartem.metronavlab.feature.pokedex.api.PokedexList
 
 class MainActivity : ComponentActivity() {
+    @OptIn(ExperimentalMaterial3AdaptiveApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
@@ -55,6 +58,7 @@ class MainActivity : ComponentActivity() {
                             },
                         )
                     }
+                    val listDetailStrategy = rememberListDetailSceneStrategy<NavKey>()
                     NavDisplay(
                         backStack = navigator.backStack,
                         onBack = { navigator.goBack() },
@@ -62,6 +66,7 @@ class MainActivity : ComponentActivity() {
                             rememberSaveableStateHolderNavEntryDecorator(),
                             rememberViewModelStoreNavEntryDecorator(),
                         ),
+                        sceneStrategies = listOf(listDetailStrategy),
                         sceneDecoratorStrategies = listOf(sharedHeader, adaptiveNav),
                         entryProvider = entryProvider {
                             graph.entryInstallers.forEach { it() }

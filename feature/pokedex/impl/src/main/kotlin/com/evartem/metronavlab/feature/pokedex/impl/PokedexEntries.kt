@@ -1,5 +1,7 @@
 package com.evartem.metronavlab.feature.pokedex.impl
 
+import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
+import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
 import androidx.navigation3.runtime.metadata
 import com.evartem.metronavlab.core.navigation.EntryProviderInstaller
 import com.evartem.metronavlab.core.navigation.NAV_BAR
@@ -9,6 +11,7 @@ import com.evartem.metronavlab.feature.moves.api.MovesDetail
 import com.evartem.metronavlab.feature.pokedex.api.PokedexDetail
 import com.evartem.metronavlab.feature.pokedex.api.PokedexList
 
+@OptIn(ExperimentalMaterial3AdaptiveApi::class)
 fun pokedexEntries(
     navigator: Navigator,
     presenter: PokedexPresenter,
@@ -17,7 +20,9 @@ fun pokedexEntries(
         metadata = metadata {
             put(NAV_BAR, true)
             put(SHARED_HEADER_KEY, "pokedex-header")
-        },
+        } + ListDetailSceneStrategy.listPane(
+            detailPlaceholder = { PlaceholderPane() },
+        ),
     ) {
         PokedexListScreen(
             presenter = presenter,
@@ -26,8 +31,9 @@ fun pokedexEntries(
     }
     entry<PokedexDetail>(
         metadata = metadata {
+            put(NAV_BAR, true)
             put(SHARED_HEADER_KEY, "pokedex-header")
-        },
+        } + ListDetailSceneStrategy.detailPane(),
     ) { key ->
         PokedexDetailScreen(
             pokemonId = key.pokemonId,
