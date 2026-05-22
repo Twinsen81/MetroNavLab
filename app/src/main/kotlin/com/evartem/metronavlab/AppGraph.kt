@@ -1,5 +1,6 @@
 package com.evartem.metronavlab
 
+import androidx.compose.runtime.Composable
 import com.evartem.metronavlab.core.navigation.AppScope
 import com.evartem.metronavlab.core.navigation.EntryProviderInstaller
 import com.evartem.metronavlab.core.navigation.Navigator
@@ -17,6 +18,9 @@ interface AppGraph {
 
     @Multibinds(allowEmpty = true)
     val entryInstallers: Set<@JvmSuppressWildcards EntryProviderInstaller>
+
+    @Multibinds(allowEmpty = true)
+    val sharedHeaders: Map<String, @JvmSuppressWildcards @Composable () -> Unit>
 
     @Provides
     fun providePokeApiService(): PokeApiService = PokeApiServiceFactory.create()

@@ -17,6 +17,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.evartem.metronavlab.core.design.MetroNavLabTheme
 import com.evartem.metronavlab.core.navigation.AdaptiveNavSceneDecoratorStrategy
+import com.evartem.metronavlab.core.navigation.SharedHeaderSceneDecoratorStrategy
 import com.evartem.metronavlab.feature.pokedex.api.PokedexList
 
 class MainActivity : ComponentActivity() {
@@ -28,6 +29,9 @@ class MainActivity : ComponentActivity() {
             MetroNavLabTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     val navigator = graph.navigator
+                    val sharedHeader = remember(graph.sharedHeaders) {
+                        SharedHeaderSceneDecoratorStrategy<NavKey>(graph.sharedHeaders)
+                    }
                     val adaptiveNav = remember {
                         AdaptiveNavSceneDecoratorStrategy<NavKey>(
                             tabs = listOf(PokedexList),
@@ -44,7 +48,7 @@ class MainActivity : ComponentActivity() {
                             rememberSaveableStateHolderNavEntryDecorator(),
                             rememberViewModelStoreNavEntryDecorator(),
                         ),
-                        sceneDecoratorStrategies = listOf(adaptiveNav),
+                        sceneDecoratorStrategies = listOf(sharedHeader, adaptiveNav),
                         entryProvider = entryProvider {
                             graph.entryInstallers.forEach { it() }
                         },
