@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.metro)
 }
 
@@ -33,6 +34,7 @@ android {
 
 dependencies {
     implementation(project(":core:design"))
+    implementation(project(":core:navigation"))
     implementation(project(":core:network"))
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
