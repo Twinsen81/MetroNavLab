@@ -1,9 +1,11 @@
 package com.evartem.metronavlab.feature.pokedex.impl
 
 import androidx.compose.runtime.Composable
+import androidx.navigation3.runtime.NavKey
 import com.evartem.metronavlab.core.navigation.AppScope
 import com.evartem.metronavlab.core.navigation.EntryProviderInstaller
 import com.evartem.metronavlab.core.navigation.Navigator
+import com.evartem.metronavlab.feature.pokedex.api.PokedexList
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.IntoMap
 import dev.zacsweers.metro.IntoSet
@@ -18,6 +20,10 @@ interface PokedexContributions {
         navigator: Navigator,
         presenter: PokedexPresenter,
     ): EntryProviderInstaller = pokedexEntries(navigator, presenter)
+
+    @Provides
+    @IntoSet
+    fun providePokedexTopLevel(): NavKey = PokedexList
 
     @Provides
     @IntoMap

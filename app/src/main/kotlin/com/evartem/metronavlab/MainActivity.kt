@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.remember
@@ -18,6 +19,7 @@ import androidx.navigation3.ui.NavDisplay
 import com.evartem.metronavlab.core.design.MetroNavLabTheme
 import com.evartem.metronavlab.core.navigation.AdaptiveNavSceneDecoratorStrategy
 import com.evartem.metronavlab.core.navigation.SharedHeaderSceneDecoratorStrategy
+import com.evartem.metronavlab.feature.moves.api.MovesList
 import com.evartem.metronavlab.feature.pokedex.api.PokedexList
 
 class MainActivity : ComponentActivity() {
@@ -32,13 +34,25 @@ class MainActivity : ComponentActivity() {
                     val sharedHeader = remember(graph.sharedHeaders) {
                         SharedHeaderSceneDecoratorStrategy<NavKey>(graph.sharedHeaders)
                     }
-                    val adaptiveNav = remember {
+                    val adaptiveNav = remember(navigator) {
                         AdaptiveNavSceneDecoratorStrategy<NavKey>(
-                            tabs = listOf(PokedexList),
-                            currentTab = { PokedexList },
-                            onTabSelected = { /* single tab — nothing to switch to yet */ },
-                            iconFor = { Icons.Default.Home },
-                            labelFor = { "Pokédex" },
+                            tabs = navigator.tabs,
+                            currentTab = { navigator.currentTab },
+                            onTabSelected = { navigator.switchTab(it) },
+                            iconFor = { route ->
+                                when (route) {
+                                    PokedexList -> Icons.Default.Home
+                                    MovesList -> Icons.AutoMirrored.Filled.List
+                                    else -> Icons.Default.Home
+                                }
+                            },
+                            labelFor = { route ->
+                                when (route) {
+                                    PokedexList -> "Pokédex"
+                                    MovesList -> "Moves"
+                                    else -> route.toString()
+                                }
+                            },
                         )
                     }
                     NavDisplay(

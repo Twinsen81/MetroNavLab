@@ -38,6 +38,8 @@ dependencies {
     implementation(project(":core:network"))
     implementation(project(":feature:pokedex:api"))
     implementation(project(":feature:pokedex:impl"))
+    implementation(project(":feature:moves:api"))
+    implementation(project(":feature:moves:impl"))
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.material3)
