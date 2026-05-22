@@ -12,7 +12,6 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.evartem.metronavlab.core.design.MetroNavLabTheme
-import com.evartem.metronavlab.internal.appEntries
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,9 +29,9 @@ class MainActivity : ComponentActivity() {
                             rememberSaveableStateHolderNavEntryDecorator(),
                             rememberViewModelStoreNavEntryDecorator(),
                         ),
-                        entryProvider = entryProvider(
-                            builder = appEntries(navigator, graph.homePresenter),
-                        ),
+                        entryProvider = entryProvider {
+                            graph.entryInstallers.forEach { it() }
+                        },
                     )
                 }
             }
