@@ -20,16 +20,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.evartem.metronavlab.core.design.MetroNavLabTheme
-import com.evartem.metronavlab.core.network.PokeApiServiceFactory
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        val graph = (application as MetroNavLabApplication).graph
         setContent {
             MetroNavLabTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    HomeScreen()
+                    HomeScreen(presenter = graph.homePresenter)
                 }
             }
         }
@@ -37,19 +37,14 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun HomeScreen() {
-    val service = remember { PokeApiServiceFactory.create() }
+private fun HomeScreen(presenter: HomePresenter) {
     var firstName by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(Unit) {
-        runCatching {
-            service.getPokemonList(limit = 1)
-        }.onSuccess { response ->
-            firstName = response.results.firstOrNull()?.name
-        }.onFailure { t ->
-            error = t.message ?: t::class.simpleName
-        }
+        runCatching { presenter.firstPokemonName() }
+            .onSuccess { firstName = it }
+            .onFailure { error = it.message ?: it::class.simpleName }
     }
 
     Column(modifier = Modifier.windowInsetsPadding(WindowInsets.safeDrawing)) {
