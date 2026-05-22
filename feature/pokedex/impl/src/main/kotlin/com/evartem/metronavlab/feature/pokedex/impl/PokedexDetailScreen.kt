@@ -3,6 +3,8 @@ package com.evartem.metronavlab.feature.pokedex.impl
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -34,6 +36,8 @@ fun PokedexDetailScreen(
     presenter: PokemonDetailPresenter,
     onBack: () -> Unit,
     onOpenMove: (Int) -> Unit,
+    onOpenType: (Int) -> Unit,
+    onOpenEvolution: (Int) -> Unit,
 ) {
     LaunchedEffect(presenter) { presenter.load() }
 
@@ -56,6 +60,8 @@ fun PokedexDetailScreen(
                 modifier = modifier,
                 onBack = onBack,
                 onOpenMove = onOpenMove,
+                onOpenType = onOpenType,
+                onOpenEvolution = onOpenEvolution,
             )
         }
     }
@@ -67,6 +73,8 @@ private fun SuccessContent(
     modifier: Modifier,
     onBack: () -> Unit,
     onOpenMove: (Int) -> Unit,
+    onOpenType: (Int) -> Unit,
+    onOpenEvolution: (Int) -> Unit,
 ) {
     Column(
         modifier = modifier
@@ -108,9 +116,19 @@ private fun SuccessContent(
 
         Spacer(Modifier.height(8.dp))
 
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        @OptIn(ExperimentalLayoutApi::class)
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             OutlinedButton(onClick = { onOpenMove(1) }) {
                 Text("Go to move #1")
+            }
+            OutlinedButton(onClick = { onOpenType(1) }) {
+                Text("View type #1")
+            }
+            OutlinedButton(onClick = { onOpenEvolution(1) }) {
+                Text("View evolution")
             }
             Button(onClick = onBack) {
                 Text("Back")

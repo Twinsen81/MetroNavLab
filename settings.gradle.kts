@@ -16,4 +16,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "metronavlab"
-include(":app", ":core:design", ":core:navigation", ":core:network", ":core:ui", ":feature:pokedex:api", ":feature:pokedex:impl", ":feature:moves:api", ":feature:moves:impl")
+include(":app", ":core:design", ":core:navigation", ":core:network", ":core:ui", ":feature:pokedex:api", ":feature:pokedex:impl", ":feature:moves:api", ":feature:moves:impl", ":feature:types:api", ":feature:types:impl", ":feature:evolution:api", ":feature:evolution:impl", ":feature:search:api", ":feature:search:impl")

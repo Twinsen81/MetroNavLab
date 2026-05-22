@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Surface
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
@@ -23,6 +25,8 @@ import com.evartem.metronavlab.core.navigation.AdaptiveNavSceneDecoratorStrategy
 import com.evartem.metronavlab.core.navigation.SharedHeaderSceneDecoratorStrategy
 import com.evartem.metronavlab.feature.moves.api.MovesList
 import com.evartem.metronavlab.feature.pokedex.api.PokedexList
+import com.evartem.metronavlab.feature.search.api.SearchHome
+import com.evartem.metronavlab.feature.types.api.TypesList
 
 class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3AdaptiveApi::class)
@@ -46,6 +50,8 @@ class MainActivity : ComponentActivity() {
                                 when (route) {
                                     PokedexList -> Icons.Default.Home
                                     MovesList -> Icons.AutoMirrored.Filled.List
+                                    TypesList -> Icons.Default.Star
+                                    SearchHome -> Icons.Default.Search
                                     else -> Icons.Default.Home
                                 }
                             },
@@ -53,6 +59,8 @@ class MainActivity : ComponentActivity() {
                                 when (route) {
                                     PokedexList -> "Pokédex"
                                     MovesList -> "Moves"
+                                    TypesList -> "Types"
+                                    SearchHome -> "Search"
                                     else -> route.toString()
                                 }
                             },

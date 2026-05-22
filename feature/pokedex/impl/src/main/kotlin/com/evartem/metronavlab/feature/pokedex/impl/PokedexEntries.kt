@@ -8,9 +8,11 @@ import com.evartem.metronavlab.core.navigation.EntryProviderInstaller
 import com.evartem.metronavlab.core.navigation.NAV_BAR
 import com.evartem.metronavlab.core.navigation.Navigator
 import com.evartem.metronavlab.core.navigation.SHARED_HEADER_KEY
+import com.evartem.metronavlab.feature.evolution.api.EvolutionChain
 import com.evartem.metronavlab.feature.moves.api.MovesDetail
 import com.evartem.metronavlab.feature.pokedex.api.PokedexDetail
 import com.evartem.metronavlab.feature.pokedex.api.PokedexList
+import com.evartem.metronavlab.feature.types.api.TypesDetail
 
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 fun pokedexEntries(
@@ -42,6 +44,8 @@ fun pokedexEntries(
             presenter = detailPresenter,
             onBack = { navigator.goBack() },
             onOpenMove = { id -> navigator.goTo(MovesDetail(moveId = id)) },
+            onOpenType = { id -> navigator.goTo(TypesDetail(typeId = id)) },
+            onOpenEvolution = { id -> navigator.goTo(EvolutionChain(speciesId = id)) },
         )
     }
 }
