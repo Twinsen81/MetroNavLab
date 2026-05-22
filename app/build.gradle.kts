@@ -31,11 +31,14 @@ android {
 }
 
 dependencies {
+    implementation(project(":core:design"))
+    implementation(project(":core:network"))
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.material3)
     implementation(libs.activity.compose)
     implementation(libs.lifecycle.vm.compose)
+    implementation(libs.coroutines)
     debugImplementation(libs.compose.ui.tooling)
 }
 

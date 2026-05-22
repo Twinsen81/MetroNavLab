@@ -45,4 +45,7 @@ kotlinx-serialization-json       = { module = "org.jetbrains.kotlinx:kotlinx-ser
 coroutines                       = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinxCoroutines" }
 coil-compose                     = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
 coil-network-okhttp              = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coil" }
+android-gradlePlugin             = { module = "com.android.tools.build:gradle", version.ref = "agp" }
+kotlin-gradlePlugin              = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+compose-gradlePlugin             = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin" }
 

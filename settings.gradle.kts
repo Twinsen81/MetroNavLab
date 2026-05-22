@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         gradlePluginPortal()
         google()
@@ -15,5 +16,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "metronavlab"
-include(":app")
-
+include(":app", ":core:design", ":core:network")
