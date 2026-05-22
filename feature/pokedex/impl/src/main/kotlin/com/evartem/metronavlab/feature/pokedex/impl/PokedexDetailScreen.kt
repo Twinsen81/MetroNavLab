@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 fun PokedexDetailScreen(
     pokemonId: Int,
     onBack: () -> Unit,
+    onOpenMove: (Int) -> Unit,
 ) {
     Column(
         modifier = Modifier
@@ -26,6 +27,9 @@ fun PokedexDetailScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text("Detail screen, id=$pokemonId")
+        Button(onClick = { onOpenMove(1) }) {
+            Text("Go to move #1")
+        }
         Button(onClick = onBack) {
             Text("Back")
         }

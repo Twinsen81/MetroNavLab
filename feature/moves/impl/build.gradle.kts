@@ -9,6 +9,7 @@ android {
 
 dependencies {
     implementation(project(":feature:moves:api"))
+    implementation(project(":feature:pokedex:api"))
     implementation(project(":core:navigation"))
     implementation(project(":core:design"))
 

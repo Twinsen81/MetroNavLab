@@ -7,6 +7,7 @@ import com.evartem.metronavlab.core.navigation.Navigator
 import com.evartem.metronavlab.core.navigation.SHARED_HEADER_KEY
 import com.evartem.metronavlab.feature.moves.api.MovesDetail
 import com.evartem.metronavlab.feature.moves.api.MovesList
+import com.evartem.metronavlab.feature.pokedex.api.PokedexDetail
 
 fun movesEntries(navigator: Navigator): EntryProviderInstaller = {
     entry<MovesList>(
@@ -27,6 +28,7 @@ fun movesEntries(navigator: Navigator): EntryProviderInstaller = {
         MovesDetailScreen(
             moveId = key.moveId,
             onBack = { navigator.goBack() },
+            onOpenPokemon = { id -> navigator.goTo(PokedexDetail(pokemonId = id)) },
         )
     }
 }
