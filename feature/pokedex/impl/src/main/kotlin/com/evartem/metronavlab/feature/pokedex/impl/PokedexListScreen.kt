@@ -1,4 +1,4 @@
-package com.evartem.metronavlab.internal
+package com.evartem.metronavlab.feature.pokedex.impl
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,11 +18,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.evartem.metronavlab.HomePresenter
 
 @Composable
-fun HomeScreen(
-    presenter: HomePresenter,
+fun PokedexListScreen(
+    presenter: PokedexPresenter,
     onOpenDetail: (Int) -> Unit,
 ) {
     var firstName by remember { mutableStateOf<String?>(null) }

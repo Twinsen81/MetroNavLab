@@ -25,5 +25,9 @@ gradlePlugin {
             id = "metronavlab.android.library.compose"
             implementationClass = "AndroidLibraryComposeConventionPlugin"
         }
+        register("kotlinJvmLibrary") {
+            id = "metronavlab.kotlin.jvm.library"
+            implementationClass = "KotlinJvmLibraryConventionPlugin"
+        }
     }
 }

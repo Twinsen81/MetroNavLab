@@ -1,7 +1,7 @@
-package com.evartem.metronavlab.internal
+package com.evartem.metronavlab.feature.pokedex.api
 
 import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class DetailKey(val id: Int) : NavKey
+data object PokedexList : NavKey

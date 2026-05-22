@@ -1,4 +1,4 @@
-package com.evartem.metronavlab.internal
+package com.evartem.metronavlab.feature.pokedex.impl
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,8 +14,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun DetailScreen(
-    id: Int,
+fun PokedexDetailScreen(
+    pokemonId: Int,
     onBack: () -> Unit,
 ) {
     Column(
@@ -25,7 +25,7 @@ fun DetailScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text("Detail screen, id=$id")
+        Text("Detail screen, id=$pokemonId")
         Button(onClick = onBack) {
             Text("Back")
         }
