@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun PokedexSearchHeader(state: PokedexSearchState) {
+internal fun PokedexSearchHeader(state: PokedexSearchState) {
     Surface {
         OutlinedTextField(
             value = state.query,

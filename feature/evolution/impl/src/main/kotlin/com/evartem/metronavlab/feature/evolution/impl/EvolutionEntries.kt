@@ -5,7 +5,7 @@ import com.evartem.metronavlab.core.navigation.Navigator
 import com.evartem.metronavlab.core.ui.mvi.rememberMetroViewModel
 import com.evartem.metronavlab.feature.evolution.api.EvolutionChain
 
-fun evolutionEntries(
+internal fun evolutionEntries(
     navigator: Navigator,
     vmFactory: EvolutionChainViewModel.Factory,
 ): EntryProviderInstaller = {

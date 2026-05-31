@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun TypesSearchHeader(state: TypesSearchState) {
+internal fun TypesSearchHeader(state: TypesSearchState) {
     Surface {
         OutlinedTextField(
             value = state.query,

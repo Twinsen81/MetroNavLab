@@ -14,7 +14,7 @@ sealed interface PokemonDetailUIAction : PokemonDetailAction, UIAction {
     data class OpenEvolutionTapped(val speciesId: Int) : PokemonDetailUIAction
 }
 
-sealed interface PokemonDetailInternalAction : PokemonDetailAction {
+internal sealed interface PokemonDetailInternalAction : PokemonDetailAction {
     data class LoadSucceeded(val pokemon: PokemonDetail) : PokemonDetailInternalAction
     data class LoadFailed(val message: String) : PokemonDetailInternalAction
 }

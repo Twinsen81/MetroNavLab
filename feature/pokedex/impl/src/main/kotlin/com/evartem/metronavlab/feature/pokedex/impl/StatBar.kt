@@ -17,7 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun StatBar(
+internal fun StatBar(
     label: String,
     value: Int,
     modifier: Modifier = Modifier,

@@ -5,7 +5,7 @@ import com.evartem.metronavlab.core.ui.mvi.UIEffect
 
 sealed interface SearchHomeEffect : Effect
 
-sealed interface SearchHomeUIEffect : SearchHomeEffect, UIEffect {
+internal sealed interface SearchHomeUIEffect : SearchHomeEffect, UIEffect {
     data class NavigateToPokemon(val pokemonId: Int) : SearchHomeUIEffect
     data class NavigateToMove(val moveId: Int) : SearchHomeUIEffect
     data class NavigateToType(val typeId: Int) : SearchHomeUIEffect

@@ -10,7 +10,7 @@ import com.evartem.metronavlab.feature.pokedex.api.PokedexDetail
 import com.evartem.metronavlab.feature.types.api.TypesDetail
 import com.evartem.metronavlab.feature.types.api.TypesList
 
-fun typesEntries(
+internal fun typesEntries(
     navigator: Navigator,
     listVmProvider: () -> TypesListViewModel,
     detailVmFactory: TypeDetailViewModel.Factory,

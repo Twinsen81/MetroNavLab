@@ -5,10 +5,10 @@ import com.evartem.metronavlab.core.ui.mvi.UIEffect
 
 sealed interface PokedexListEffect : Effect
 
-sealed interface PokedexListUIEffect : PokedexListEffect, UIEffect {
+internal sealed interface PokedexListUIEffect : PokedexListEffect, UIEffect {
     data class NavigateToDetail(val pokemonId: Int) : PokedexListUIEffect
 }
 
-sealed interface PokedexListInternalEffect : PokedexListEffect {
+internal sealed interface PokedexListInternalEffect : PokedexListEffect {
     data object LoadList : PokedexListInternalEffect
 }
