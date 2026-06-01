@@ -7,11 +7,9 @@ import com.evartem.metronavlab.core.navigation.AppScope
 import com.evartem.metronavlab.core.navigation.EntryProviderInstaller
 import com.evartem.metronavlab.core.navigation.Navigator
 import com.evartem.metronavlab.core.navigation.TopLevelDestination
-import com.evartem.metronavlab.core.ui.SearchHeader
-import com.evartem.metronavlab.core.ui.SearchHeaderViewModel
 import com.evartem.metronavlab.core.ui.mvi.CoreLogger
 import com.evartem.metronavlab.core.ui.mvi.MviConfig
-import com.evartem.metronavlab.core.ui.mvi.rememberMetroViewModel
+import com.evartem.metronavlab.core.ui.searchHeaderContent
 import com.evartem.metronavlab.feature.moves.api.MovesList
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.IntoMap
@@ -42,14 +40,7 @@ interface MovesContributions {
     @Provides
     @IntoMap
     @StringKey("moves-header")
-    fun provideMovesHeader(
-        doLogger: CoreLogger,
-        mviConfig: MviConfig,
-    ): @Composable () -> Unit = {
-        val viewModel = rememberMetroViewModel(key = "moves-header") {
-            SearchHeaderViewModel(doLogger, mviConfig)
-        }
-        SearchHeader(viewModel, placeholder = "Search moves")
-    }
+    fun provideMovesHeader(doLogger: CoreLogger, mviConfig: MviConfig): @Composable () -> Unit =
+        searchHeaderContent("moves-header", "Search moves", doLogger, mviConfig)
 }
 

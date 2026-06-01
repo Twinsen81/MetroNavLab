@@ -13,6 +13,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
+import com.evartem.metronavlab.core.ui.mvi.CoreLogger
+import com.evartem.metronavlab.core.ui.mvi.MviConfig
+import com.evartem.metronavlab.core.ui.mvi.rememberMetroViewModel
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -33,4 +36,19 @@ fun SearchHeader(
             singleLine = true,
         )
     }
+}
+
+/**
+ * The shared search header wired to its own [SearchHeaderViewModel], ready to contribute as a
+ * shared-header composable. [headerId] keys the view-model instance and should match the feature's
+ * SHARED_HEADER_KEY metadata value.
+ */
+fun searchHeaderContent(
+    headerId: String,
+    placeholder: String,
+    doLogger: CoreLogger,
+    mviConfig: MviConfig,
+): @Composable () -> Unit = {
+    val viewModel = rememberMetroViewModel(key = headerId) { SearchHeaderViewModel(doLogger, mviConfig) }
+    SearchHeader(viewModel, placeholder = placeholder)
 }
