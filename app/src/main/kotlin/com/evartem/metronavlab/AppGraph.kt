@@ -7,7 +7,6 @@ import com.evartem.metronavlab.core.navigation.EntryProviderInstaller
 import com.evartem.metronavlab.core.navigation.Navigator
 import com.evartem.metronavlab.core.navigation.TopLevelDestination
 import com.evartem.metronavlab.core.network.PokeApiService
-import com.evartem.metronavlab.core.network.PokeApiServiceFactory
 import com.evartem.metronavlab.core.ui.mvi.AndroidLogCoreLogger
 import com.evartem.metronavlab.core.ui.mvi.CoreLogger
 import com.evartem.metronavlab.core.ui.mvi.MviConfig
@@ -18,6 +17,12 @@ import dev.zacsweers.metro.Multibinds
 import dev.zacsweers.metro.Named
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
+import kotlinx.serialization.json.Json
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
+import retrofit2.Retrofit
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
 
 @DependencyGraph(AppScope::class)
 interface AppGraph {
@@ -33,7 +38,31 @@ interface AppGraph {
     val topLevelDestinations: Set<@JvmSuppressWildcards TopLevelDestination>
 
     @Provides
-    fun providePokeApiService(): PokeApiService = PokeApiServiceFactory.create()
+    @SingleIn(AppScope::class)
+    fun provideJson(): Json = Json { ignoreUnknownKeys = true }
+
+    @Provides
+    @SingleIn(AppScope::class)
+    fun provideOkHttpClient(): OkHttpClient =
+        OkHttpClient.Builder()
+            .addInterceptor(
+                HttpLoggingInterceptor().apply { level = HttpLoggingInterceptor.Level.BASIC },
+            )
+            .build()
+
+    @Provides
+    @SingleIn(AppScope::class)
+    fun provideRetrofit(client: OkHttpClient, json: Json): Retrofit =
+        Retrofit.Builder()
+            .baseUrl("https://pokeapi.co/api/v2/")
+            .client(client)
+            .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
+            .build()
+
+    @Provides
+    @SingleIn(AppScope::class)
+    fun providePokeApiService(retrofit: Retrofit): PokeApiService =
+        retrofit.create(PokeApiService::class.java)
 
     @Provides
     @SingleIn(AppScope::class)

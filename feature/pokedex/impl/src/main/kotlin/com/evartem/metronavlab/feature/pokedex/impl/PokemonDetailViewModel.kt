@@ -1,8 +1,6 @@
 package com.evartem.metronavlab.feature.pokedex.impl
 
 import androidx.lifecycle.viewModelScope
-import com.evartem.metronavlab.core.network.PokeApiService
-import com.evartem.metronavlab.core.network.dto.PokemonDto
 import com.evartem.metronavlab.core.ui.mvi.BaseViewModel
 import com.evartem.metronavlab.core.ui.mvi.CoreLogger
 import com.evartem.metronavlab.core.ui.mvi.MviConfig
@@ -18,7 +16,7 @@ class PokemonDetailViewModel(
     doLogger: CoreLogger,
     mviConfig: MviConfig,
     @Assisted private val pokemonId: Int,
-    private val pokeApiService: PokeApiService,
+    private val repository: PokedexRepository,
 ) : BaseViewModel<PokemonDetailUIState, PokemonDetailEffect, PokemonDetailAction, PokemonDetailUIAction>(
     doLogger = doLogger,
     mviConfig = mviConfig,
@@ -66,9 +64,9 @@ class PokemonDetailViewModel(
 
     private fun loadDetail() {
         viewModelScope.launch {
-            runCatching { pokeApiService.getPokemon(pokemonId) }
-                .onSuccess { dto ->
-                    onInternalAction(PokemonDetailInternalAction.LoadSucceeded(dto.toDomain()))
+            runCatching { repository.getPokemon(pokemonId) }
+                .onSuccess { pokemon ->
+                    onInternalAction(PokemonDetailInternalAction.LoadSucceeded(pokemon))
                 }
                 .onFailure { t ->
                     onInternalAction(
@@ -87,12 +85,3 @@ class PokemonDetailViewModel(
 }
 
 private typealias PokemonDetailRResult = ReduceResult<PokemonDetailUIState, PokemonDetailEffect>
-
-private fun PokemonDto.toDomain(): PokemonDetail =
-    PokemonDetail(
-        id = id,
-        name = name.replaceFirstChar { it.uppercase() },
-        artworkUrl = sprites.other?.officialArtwork?.frontDefault,
-        types = types.sortedBy { it.slot }.map { it.type.name },
-        stats = stats.associate { it.stat.name to it.baseStat },
-    )

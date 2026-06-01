@@ -9,8 +9,6 @@ android {
 
 dependencies {
     api(libs.retrofit)
-    implementation(libs.retrofit.converter.serialization)
-    implementation(libs.okhttp.logging)
     api(libs.kotlinx.serialization.json)
     implementation(libs.coroutines)
 }
