@@ -1,10 +1,15 @@
 package com.evartem.metronavlab.feature.pokedex.impl
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.runtime.Composable
-import androidx.navigation3.runtime.NavKey
 import com.evartem.metronavlab.core.navigation.AppScope
 import com.evartem.metronavlab.core.navigation.EntryProviderInstaller
 import com.evartem.metronavlab.core.navigation.Navigator
+import com.evartem.metronavlab.core.navigation.TopLevelDestination
+import com.evartem.metronavlab.core.ui.mvi.CoreLogger
+import com.evartem.metronavlab.core.ui.mvi.MviConfig
+import com.evartem.metronavlab.core.ui.searchHeaderContent
 import com.evartem.metronavlab.feature.pokedex.api.PokedexList
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.IntoMap
@@ -24,11 +29,17 @@ interface PokedexContributions {
 
     @Provides
     @IntoSet
-    fun providePokedexTopLevel(): NavKey = PokedexList
+    fun providePokedexTopLevelDestination(): TopLevelDestination =
+        TopLevelDestination(
+            route = PokedexList,
+            icon = Icons.Default.Home,
+            label = "Pokédex",
+            order = 0,
+        )
 
     @Provides
     @IntoMap
     @StringKey("pokedex-header")
-    fun providePokedexHeader(state: PokedexSearchState): @Composable () -> Unit =
-        { PokedexSearchHeader(state) }
+    fun providePokedexHeader(doLogger: CoreLogger, mviConfig: MviConfig): @Composable () -> Unit =
+        searchHeaderContent("pokedex-header", "Search Pokémon", doLogger, mviConfig)
 }

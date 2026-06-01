@@ -1,10 +1,15 @@
 package com.evartem.metronavlab.feature.search.impl
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.runtime.Composable
-import androidx.navigation3.runtime.NavKey
 import com.evartem.metronavlab.core.navigation.AppScope
 import com.evartem.metronavlab.core.navigation.EntryProviderInstaller
 import com.evartem.metronavlab.core.navigation.Navigator
+import com.evartem.metronavlab.core.navigation.TopLevelDestination
+import com.evartem.metronavlab.core.ui.mvi.CoreLogger
+import com.evartem.metronavlab.core.ui.mvi.MviConfig
+import com.evartem.metronavlab.core.ui.searchHeaderContent
 import com.evartem.metronavlab.feature.search.api.SearchHome
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.IntoMap
@@ -23,12 +28,18 @@ interface SearchContributions {
 
     @Provides
     @IntoSet
-    fun provideSearchTopLevel(): NavKey = SearchHome
+    fun provideSearchTopLevelDestination(): TopLevelDestination =
+        TopLevelDestination(
+            route = SearchHome,
+            icon = Icons.Default.Search,
+            label = "Search",
+            order = 3,
+        )
 
     @Provides
     @IntoMap
     @StringKey("search-header")
-    fun provideSearchHeader(state: SearchSearchState): @Composable () -> Unit =
-        { SearchSearchHeader(state) }
+    fun provideSearchHeader(doLogger: CoreLogger, mviConfig: MviConfig): @Composable () -> Unit =
+        searchHeaderContent("search-header", "Search everywhere", doLogger, mviConfig)
 }
 

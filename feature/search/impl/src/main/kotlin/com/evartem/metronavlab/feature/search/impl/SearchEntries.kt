@@ -11,7 +11,7 @@ import com.evartem.metronavlab.feature.pokedex.api.PokedexDetail
 import com.evartem.metronavlab.feature.search.api.SearchHome
 import com.evartem.metronavlab.feature.types.api.TypesDetail
 
-fun searchEntries(
+internal fun searchEntries(
     navigator: Navigator,
     homeVmProvider: () -> SearchHomeViewModel,
 ): EntryProviderInstaller = {

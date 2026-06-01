@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.dp
 import com.evartem.metronavlab.core.design.TypeColors
 
 @Composable
-fun TypeChip(type: String, modifier: Modifier = Modifier) {
+internal fun TypeChip(type: String, modifier: Modifier = Modifier) {
     val bg = TypeColors.forType(type)
     Surface(
         modifier = modifier,

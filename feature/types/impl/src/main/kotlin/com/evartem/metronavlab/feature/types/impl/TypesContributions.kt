@@ -1,10 +1,15 @@
 package com.evartem.metronavlab.feature.types.impl
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.runtime.Composable
-import androidx.navigation3.runtime.NavKey
 import com.evartem.metronavlab.core.navigation.AppScope
 import com.evartem.metronavlab.core.navigation.EntryProviderInstaller
 import com.evartem.metronavlab.core.navigation.Navigator
+import com.evartem.metronavlab.core.navigation.TopLevelDestination
+import com.evartem.metronavlab.core.ui.mvi.CoreLogger
+import com.evartem.metronavlab.core.ui.mvi.MviConfig
+import com.evartem.metronavlab.core.ui.searchHeaderContent
 import com.evartem.metronavlab.feature.types.api.TypesList
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.IntoMap
@@ -24,12 +29,18 @@ interface TypesContributions {
 
     @Provides
     @IntoSet
-    fun provideTypesTopLevel(): NavKey = TypesList
+    fun provideTypesTopLevelDestination(): TopLevelDestination =
+        TopLevelDestination(
+            route = TypesList,
+            icon = Icons.Default.Star,
+            label = "Types",
+            order = 2,
+        )
 
     @Provides
     @IntoMap
     @StringKey("types-header")
-    fun provideTypesHeader(state: TypesSearchState): @Composable () -> Unit =
-        { TypesSearchHeader(state) }
+    fun provideTypesHeader(doLogger: CoreLogger, mviConfig: MviConfig): @Composable () -> Unit =
+        searchHeaderContent("types-header", "Search types", doLogger, mviConfig)
 }
 

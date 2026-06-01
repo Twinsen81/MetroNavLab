@@ -10,7 +10,7 @@ import com.evartem.metronavlab.feature.moves.api.MovesDetail
 import com.evartem.metronavlab.feature.moves.api.MovesList
 import com.evartem.metronavlab.feature.pokedex.api.PokedexDetail
 
-fun movesEntries(
+internal fun movesEntries(
     navigator: Navigator,
     listVmProvider: () -> MovesListViewModel,
     detailVmFactory: MoveDetailViewModel.Factory,

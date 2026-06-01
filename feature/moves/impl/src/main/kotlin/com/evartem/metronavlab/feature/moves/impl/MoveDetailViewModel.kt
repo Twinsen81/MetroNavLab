@@ -14,7 +14,7 @@ class MoveDetailViewModel(
     doLogger: CoreLogger,
     mviConfig: MviConfig,
     @Assisted private val moveId: Int,
-) : BaseViewModel<MoveDetailUIState, MoveDetailUIState, MoveDetailEffect, MoveDetailAction, MoveDetailUIAction>(
+) : BaseViewModel<MoveDetailUIState, MoveDetailEffect, MoveDetailAction, MoveDetailUIAction>(
     doLogger = doLogger,
     mviConfig = mviConfig,
     initialState = MoveDetailUIState(moveId = moveId),

@@ -8,7 +8,7 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.navigation3.runtime.NavKey
 
 class Navigator(
-    topLevelRoutes: Set<NavKey>,
+    topLevelRoutes: List<NavKey>,
     startRoute: NavKey,
 ) {
     init {

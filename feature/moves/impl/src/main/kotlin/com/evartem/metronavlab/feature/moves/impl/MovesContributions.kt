@@ -1,10 +1,15 @@
 package com.evartem.metronavlab.feature.moves.impl
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.runtime.Composable
-import androidx.navigation3.runtime.NavKey
 import com.evartem.metronavlab.core.navigation.AppScope
 import com.evartem.metronavlab.core.navigation.EntryProviderInstaller
 import com.evartem.metronavlab.core.navigation.Navigator
+import com.evartem.metronavlab.core.navigation.TopLevelDestination
+import com.evartem.metronavlab.core.ui.mvi.CoreLogger
+import com.evartem.metronavlab.core.ui.mvi.MviConfig
+import com.evartem.metronavlab.core.ui.searchHeaderContent
 import com.evartem.metronavlab.feature.moves.api.MovesList
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.IntoMap
@@ -24,12 +29,18 @@ interface MovesContributions {
 
     @Provides
     @IntoSet
-    fun provideMovesTopLevel(): NavKey = MovesList
+    fun provideMovesTopLevelDestination(): TopLevelDestination =
+        TopLevelDestination(
+            route = MovesList,
+            icon = Icons.AutoMirrored.Filled.List,
+            label = "Moves",
+            order = 1,
+        )
 
     @Provides
     @IntoMap
     @StringKey("moves-header")
-    fun provideMovesHeader(state: MovesSearchState): @Composable () -> Unit =
-        { MovesSearchHeader(state) }
+    fun provideMovesHeader(doLogger: CoreLogger, mviConfig: MviConfig): @Composable () -> Unit =
+        searchHeaderContent("moves-header", "Search moves", doLogger, mviConfig)
 }
 

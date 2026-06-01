@@ -53,6 +53,8 @@ dependencies {
     implementation(libs.activity.compose)
     implementation(libs.lifecycle.vm.compose)
     implementation(libs.coroutines)
+    implementation(libs.okhttp.logging)
+    implementation(libs.retrofit.converter.serialization)
     debugImplementation(libs.compose.ui.tooling)
 }
 

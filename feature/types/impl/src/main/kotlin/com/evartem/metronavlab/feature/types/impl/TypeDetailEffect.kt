@@ -5,7 +5,7 @@ import com.evartem.metronavlab.core.ui.mvi.UIEffect
 
 sealed interface TypeDetailEffect : Effect
 
-sealed interface TypeDetailUIEffect : TypeDetailEffect, UIEffect {
+internal sealed interface TypeDetailUIEffect : TypeDetailEffect, UIEffect {
     data object NavigateBack : TypeDetailUIEffect
     data class NavigateToPokemon(val pokemonId: Int) : TypeDetailUIEffect
 }

@@ -32,7 +32,7 @@ import com.evartem.metronavlab.core.ui.RemoteImage
 import com.evartem.metronavlab.core.ui.mvi.internalEffectInUILayerError
 
 @Composable
-fun PokedexDetailScreen(
+internal fun PokedexDetailScreen(
     viewModel: PokemonDetailViewModel,
     onBack: () -> Unit,
     onOpenMove: (Int) -> Unit,

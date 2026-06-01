@@ -15,7 +15,7 @@ import com.evartem.metronavlab.feature.pokedex.api.PokedexList
 import com.evartem.metronavlab.feature.types.api.TypesDetail
 
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
-fun pokedexEntries(
+internal fun pokedexEntries(
     navigator: Navigator,
     listVmProvider: () -> PokedexListViewModel,
     detailVmFactory: PokemonDetailViewModel.Factory,

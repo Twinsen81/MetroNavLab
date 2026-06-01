@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun SearchHomeScreen(
+internal fun SearchHomeScreen(
     viewModel: SearchHomeViewModel,
     onFindPokemon: (Int) -> Unit,
     onFindMove: (Int) -> Unit,

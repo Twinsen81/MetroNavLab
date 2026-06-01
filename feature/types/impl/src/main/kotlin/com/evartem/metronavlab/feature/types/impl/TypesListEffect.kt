@@ -5,7 +5,7 @@ import com.evartem.metronavlab.core.ui.mvi.UIEffect
 
 sealed interface TypesListEffect : Effect
 
-sealed interface TypesListUIEffect : TypesListEffect, UIEffect {
+internal sealed interface TypesListUIEffect : TypesListEffect, UIEffect {
     data class NavigateToTypeDetail(val typeId: Int) : TypesListUIEffect
 }
 

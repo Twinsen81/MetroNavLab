@@ -11,7 +11,7 @@ sealed interface PokedexListUIAction : PokedexListAction, UIAction {
     data object RetryTapped : PokedexListUIAction
 }
 
-sealed interface PokedexListInternalAction : PokedexListAction {
+internal sealed interface PokedexListInternalAction : PokedexListAction {
     data class LoadSucceeded(val items: List<PokedexListItem>) : PokedexListInternalAction
     data class LoadFailed(val message: String) : PokedexListInternalAction
 }

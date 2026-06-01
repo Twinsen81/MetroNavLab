@@ -5,10 +5,11 @@
 # Usage:
 #   screenshot.sh <device_serial> <output_path>
 #
-# Why this exists: mobile-mcp's mobile_save_screenshot returns raw screencap
-# PNGs (e.g. 1080x2424 on a Pixel 8). Anything >2000px on either dimension
-# trips "image exceeds the dimension limit for many-image requests" and kills
-# the session. Always go through this script for verify-on-device evidence.
+# Why this exists: raw `adb screencap -p` returns PNGs at the device's native
+# resolution (e.g. 1080x2424 on a Pixel 8). Anything >2000px on either
+# dimension trips "image exceeds the dimension limit for many-image requests"
+# and kills the session. Always go through this script for verify-on-device
+# evidence.
 #
 # Failure mode: if no downscaler is available (sips / magick / convert), the
 # script exits non-zero rather than printing a path to an oversized PNG — the

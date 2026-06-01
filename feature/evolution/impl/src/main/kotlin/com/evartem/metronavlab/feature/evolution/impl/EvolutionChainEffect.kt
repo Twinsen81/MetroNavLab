@@ -5,7 +5,7 @@ import com.evartem.metronavlab.core.ui.mvi.UIEffect
 
 sealed interface EvolutionChainEffect : Effect
 
-sealed interface EvolutionChainUIEffect : EvolutionChainEffect, UIEffect {
+internal sealed interface EvolutionChainUIEffect : EvolutionChainEffect, UIEffect {
     data object NavigateBack : EvolutionChainUIEffect
 }
 
