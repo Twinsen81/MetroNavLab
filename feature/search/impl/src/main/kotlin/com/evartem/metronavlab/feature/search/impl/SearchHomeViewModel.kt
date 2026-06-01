@@ -11,7 +11,7 @@ import dev.zacsweers.metro.Inject
 class SearchHomeViewModel(
     doLogger: CoreLogger,
     mviConfig: MviConfig,
-) : BaseViewModel<SearchHomeUIState, SearchHomeUIState, SearchHomeEffect, SearchHomeAction, SearchHomeUIAction>(
+) : BaseViewModel<SearchHomeUIState, SearchHomeEffect, SearchHomeAction, SearchHomeUIAction>(
     doLogger = doLogger,
     mviConfig = mviConfig,
     initialState = SearchHomeUIState,

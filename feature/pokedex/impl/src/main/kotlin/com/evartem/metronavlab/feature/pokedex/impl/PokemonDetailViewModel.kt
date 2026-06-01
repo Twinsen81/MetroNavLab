@@ -19,7 +19,7 @@ class PokemonDetailViewModel(
     mviConfig: MviConfig,
     @Assisted private val pokemonId: Int,
     private val pokeApiService: PokeApiService,
-) : BaseViewModel<PokemonDetailUIState, PokemonDetailUIState, PokemonDetailEffect, PokemonDetailAction, PokemonDetailUIAction>(
+) : BaseViewModel<PokemonDetailUIState, PokemonDetailEffect, PokemonDetailAction, PokemonDetailUIAction>(
     doLogger = doLogger,
     mviConfig = mviConfig,
     initialState = PokemonDetailUIState.Loading,

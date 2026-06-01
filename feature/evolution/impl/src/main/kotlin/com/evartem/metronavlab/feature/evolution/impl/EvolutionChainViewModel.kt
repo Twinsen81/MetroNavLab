@@ -14,7 +14,7 @@ class EvolutionChainViewModel(
     doLogger: CoreLogger,
     mviConfig: MviConfig,
     @Assisted private val speciesId: Int,
-) : BaseViewModel<EvolutionChainUIState, EvolutionChainUIState, EvolutionChainEffect, EvolutionChainAction, EvolutionChainUIAction>(
+) : BaseViewModel<EvolutionChainUIState, EvolutionChainEffect, EvolutionChainAction, EvolutionChainUIAction>(
     doLogger = doLogger,
     mviConfig = mviConfig,
     initialState = EvolutionChainUIState(speciesId = speciesId),

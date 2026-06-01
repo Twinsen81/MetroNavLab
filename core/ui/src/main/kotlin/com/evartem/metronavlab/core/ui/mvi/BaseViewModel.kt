@@ -12,7 +12,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -20,11 +19,10 @@ import kotlinx.coroutines.flow.scan
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-abstract class BaseViewModel<InternalState, UIState, E : Effect, A : Action, UIA : UIAction>(
+abstract class BaseViewModel<S, E : Effect, A : Action, UIA : UIAction>(
     val doLogger: CoreLogger,
     private val mviConfig: MviConfig,
-    private val initialState: InternalState,
-    private val stateMapper: InternalToUIStateMapper<InternalState, UIState> = DefaultInternalToUIStateMapper(),
+    private val initialState: S,
 ) : ViewModel() {
     protected val loggingTag = this::class.java.simpleName.take(23)
 
@@ -32,9 +30,8 @@ abstract class BaseViewModel<InternalState, UIState, E : Effect, A : Action, UIA
     private val internalActions = MutableSharedFlow<A>()
 
     private lateinit var actions: Flow<A>
-    private lateinit var internalStateFlow: StateFlow<InternalState>
-    private lateinit var _uiStateFlow: Flow<UIState>
-    val uiStateFlow: Flow<UIState>
+    private lateinit var _uiStateFlow: StateFlow<S>
+    val uiStateFlow: StateFlow<S>
         get() {
             if (!::_uiStateFlow.isInitialized) {
                 error("Call setupActionFlows in the init block of $loggingTag")
@@ -50,12 +47,12 @@ abstract class BaseViewModel<InternalState, UIState, E : Effect, A : Action, UIA
                 *actionSources
             )
 
-        internalStateFlow =
+        _uiStateFlow =
             actions
                 .onEach { action -> logAction(action) }
                 .scan(initialState) { currentState, action ->
                     val result = reduce(currentState, action)
-                    logInternalState(result.newState)
+                    logState(result.newState)
                     handleEffects(result.effects)
                     result.newState
                 }
@@ -64,11 +61,6 @@ abstract class BaseViewModel<InternalState, UIState, E : Effect, A : Action, UIA
                     started = sharingStarted,
                     initialValue = initialState,
                 )
-
-        _uiStateFlow =
-            internalStateFlow
-                .map { stateMapper.map(it) }
-                .onEach { logUiState(it) }
     }
 
     private val uiEffectsChannel =
@@ -81,10 +73,10 @@ abstract class BaseViewModel<InternalState, UIState, E : Effect, A : Action, UIA
     /**
      * Pure function to reduce state based on actions
      */
-    protected abstract fun reduce(currentState: InternalState, action: A): ReduceResult<InternalState, E>
+    protected abstract fun reduce(currentState: S, action: A): ReduceResult<S, E>
 
     @VisibleForTesting
-    fun testReduce(currentState: InternalState, action: A): ReduceResult<InternalState, E> = reduce(currentState, action)
+    fun testReduce(currentState: S, action: A): ReduceResult<S, E> = reduce(currentState, action)
 
     private suspend fun handleEffects(effects: List<E>) {
         effects.forEach { effect ->
@@ -117,11 +109,11 @@ abstract class BaseViewModel<InternalState, UIState, E : Effect, A : Action, UIA
     @VisibleForTesting
     fun testHandleInternalEffect(effect: E) = handleInternalEffect(effect)
 
-    protected fun InternalState.resultWithEffect(vararg effect: E) = ReduceResult(this, *effect)
+    protected fun S.resultWithEffect(vararg effect: E) = ReduceResult(this, *effect)
 
-    protected fun <S : InternalState, E : Effect> S.resultWith(block: S.() -> S) = ReduceResult<S, E>(newState = block())
+    protected fun <T : S, E : Effect> T.resultWith(block: T.() -> T) = ReduceResult<T, E>(newState = block())
 
-    protected fun <S : InternalState, E : Effect> S.asResult() = ReduceResult<S, E>(this)
+    protected fun <T : S, E : Effect> T.asResult() = ReduceResult<T, E>(this)
 
     /**
      * Handles intents from UI (clicks, swipes, etc.)
@@ -141,7 +133,7 @@ abstract class BaseViewModel<InternalState, UIState, E : Effect, A : Action, UIA
     }
 
     @Composable
-    fun collectUiState() = uiStateFlow.collectAsState(stateMapper.map(initialState))
+    fun collectUiState() = uiStateFlow.collectAsState()
 
     @Composable
     fun HandleUIEffects(onUIEffect: suspend (E) -> Unit) {
@@ -155,9 +147,7 @@ abstract class BaseViewModel<InternalState, UIState, E : Effect, A : Action, UIA
         doLogger.d(loggingTag, "$actionType: ${formatForLog(action)}")
     }
 
-    private fun logInternalState(state: InternalState) = doLogger.d(loggingTag, "💾[VM State]: ${formatForLog(state)}")
-
-    private fun logUiState(state: UIState) = doLogger.d(loggingTag, "🖼️[UI State]: ${formatForLog(state)}")
+    private fun logState(state: S) = doLogger.d(loggingTag, "💾[State]: ${formatForLog(state)}")
 
     private fun formatForLog(value: Any?): String {
         if (value == null) return "null"

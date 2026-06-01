@@ -11,7 +11,7 @@ import dev.zacsweers.metro.Inject
 class TypesListViewModel(
     doLogger: CoreLogger,
     mviConfig: MviConfig,
-) : BaseViewModel<TypesListUIState, TypesListUIState, TypesListEffect, TypesListAction, TypesListUIAction>(
+) : BaseViewModel<TypesListUIState, TypesListEffect, TypesListAction, TypesListUIAction>(
     doLogger = doLogger,
     mviConfig = mviConfig,
     initialState = TypesListUIState,

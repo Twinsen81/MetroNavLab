@@ -15,7 +15,7 @@ class PokedexListViewModel(
     doLogger: CoreLogger,
     mviConfig: MviConfig,
     private val pokeApiService: PokeApiService,
-) : BaseViewModel<PokedexListUIState, PokedexListUIState, PokedexListEffect, PokedexListAction, PokedexListUIAction>(
+) : BaseViewModel<PokedexListUIState, PokedexListEffect, PokedexListAction, PokedexListUIAction>(
     doLogger = doLogger,
     mviConfig = mviConfig,
     initialState = PokedexListUIState.Loading,

@@ -14,7 +14,7 @@ class TypeDetailViewModel(
     doLogger: CoreLogger,
     mviConfig: MviConfig,
     @Assisted private val typeId: Int,
-) : BaseViewModel<TypeDetailUIState, TypeDetailUIState, TypeDetailEffect, TypeDetailAction, TypeDetailUIAction>(
+) : BaseViewModel<TypeDetailUIState, TypeDetailEffect, TypeDetailAction, TypeDetailUIAction>(
     doLogger = doLogger,
     mviConfig = mviConfig,
     initialState = TypeDetailUIState(typeId = typeId),

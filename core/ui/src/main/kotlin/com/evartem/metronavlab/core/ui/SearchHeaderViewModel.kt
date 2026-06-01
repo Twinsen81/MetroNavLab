@@ -28,7 +28,7 @@ sealed interface SearchHeaderEffect : Effect
 class SearchHeaderViewModel(
     doLogger: CoreLogger,
     mviConfig: MviConfig,
-) : BaseViewModel<SearchHeaderUiState, SearchHeaderUiState, SearchHeaderEffect, SearchHeaderAction, SearchHeaderUIAction>(
+) : BaseViewModel<SearchHeaderUiState, SearchHeaderEffect, SearchHeaderAction, SearchHeaderUIAction>(
     doLogger = doLogger,
     mviConfig = mviConfig,
     initialState = SearchHeaderUiState(),
