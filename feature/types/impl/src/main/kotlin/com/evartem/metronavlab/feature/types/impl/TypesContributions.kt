@@ -1,10 +1,12 @@
 package com.evartem.metronavlab.feature.types.impl
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.runtime.Composable
-import androidx.navigation3.runtime.NavKey
 import com.evartem.metronavlab.core.navigation.AppScope
 import com.evartem.metronavlab.core.navigation.EntryProviderInstaller
 import com.evartem.metronavlab.core.navigation.Navigator
+import com.evartem.metronavlab.core.navigation.TopLevelDestination
 import com.evartem.metronavlab.core.ui.SearchHeader
 import com.evartem.metronavlab.core.ui.SearchHeaderViewModel
 import com.evartem.metronavlab.core.ui.mvi.CoreLogger
@@ -29,7 +31,13 @@ interface TypesContributions {
 
     @Provides
     @IntoSet
-    fun provideTypesTopLevel(): NavKey = TypesList
+    fun provideTypesTopLevelDestination(): TopLevelDestination =
+        TopLevelDestination(
+            route = TypesList,
+            icon = Icons.Default.Star,
+            label = "Types",
+            order = 2,
+        )
 
     @Provides
     @IntoMap

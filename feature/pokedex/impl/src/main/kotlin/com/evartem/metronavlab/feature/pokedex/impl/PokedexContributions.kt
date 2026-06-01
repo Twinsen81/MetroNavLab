@@ -1,10 +1,12 @@
 package com.evartem.metronavlab.feature.pokedex.impl
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.runtime.Composable
-import androidx.navigation3.runtime.NavKey
 import com.evartem.metronavlab.core.navigation.AppScope
 import com.evartem.metronavlab.core.navigation.EntryProviderInstaller
 import com.evartem.metronavlab.core.navigation.Navigator
+import com.evartem.metronavlab.core.navigation.TopLevelDestination
 import com.evartem.metronavlab.core.ui.SearchHeader
 import com.evartem.metronavlab.core.ui.SearchHeaderViewModel
 import com.evartem.metronavlab.core.ui.mvi.CoreLogger
@@ -29,7 +31,13 @@ interface PokedexContributions {
 
     @Provides
     @IntoSet
-    fun providePokedexTopLevel(): NavKey = PokedexList
+    fun providePokedexTopLevelDestination(): TopLevelDestination =
+        TopLevelDestination(
+            route = PokedexList,
+            icon = Icons.Default.Home,
+            label = "Pokédex",
+            order = 0,
+        )
 
     @Provides
     @IntoMap

@@ -5,6 +5,7 @@ import androidx.navigation3.runtime.NavKey
 import com.evartem.metronavlab.core.navigation.AppScope
 import com.evartem.metronavlab.core.navigation.EntryProviderInstaller
 import com.evartem.metronavlab.core.navigation.Navigator
+import com.evartem.metronavlab.core.navigation.TopLevelDestination
 import com.evartem.metronavlab.core.network.PokeApiService
 import com.evartem.metronavlab.core.network.PokeApiServiceFactory
 import com.evartem.metronavlab.core.ui.mvi.AndroidLogCoreLogger
@@ -29,7 +30,7 @@ interface AppGraph {
     val sharedHeaders: Map<String, @JvmSuppressWildcards @Composable () -> Unit>
 
     @Multibinds(allowEmpty = true)
-    val topLevelRoutes: Set<@JvmSuppressWildcards NavKey>
+    val topLevelDestinations: Set<@JvmSuppressWildcards TopLevelDestination>
 
     @Provides
     fun providePokeApiService(): PokeApiService = PokeApiServiceFactory.create()
@@ -37,9 +38,12 @@ interface AppGraph {
     @Provides
     @SingleIn(AppScope::class)
     fun provideNavigator(
-        topLevelRoutes: Set<@JvmSuppressWildcards NavKey>,
+        topLevelDestinations: Set<@JvmSuppressWildcards TopLevelDestination>,
         @Named("startRoute") startRoute: NavKey,
-    ): Navigator = Navigator(topLevelRoutes, startRoute)
+    ): Navigator = Navigator(
+        topLevelRoutes = topLevelDestinations.sortedBy { it.order }.map { it.route },
+        startRoute = startRoute,
+    )
 
     @Provides
     @Named("startRoute")

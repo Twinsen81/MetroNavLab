@@ -5,11 +5,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.List
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Surface
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
@@ -23,10 +18,6 @@ import androidx.navigation3.ui.NavDisplay
 import com.evartem.metronavlab.core.design.MetroNavLabTheme
 import com.evartem.metronavlab.core.navigation.AdaptiveNavSceneDecoratorStrategy
 import com.evartem.metronavlab.core.navigation.SharedHeaderSceneDecoratorStrategy
-import com.evartem.metronavlab.feature.moves.api.MovesList
-import com.evartem.metronavlab.feature.pokedex.api.PokedexList
-import com.evartem.metronavlab.feature.search.api.SearchHome
-import com.evartem.metronavlab.feature.types.api.TypesList
 
 class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3AdaptiveApi::class)
@@ -41,29 +32,16 @@ class MainActivity : ComponentActivity() {
                     val sharedHeader = remember(graph.sharedHeaders) {
                         SharedHeaderSceneDecoratorStrategy<NavKey>(graph.sharedHeaders)
                     }
-                    val adaptiveNav = remember(navigator) {
+                    val destinationsByRoute = remember(graph) {
+                        graph.topLevelDestinations.associateBy { it.route }
+                    }
+                    val adaptiveNav = remember(navigator, destinationsByRoute) {
                         AdaptiveNavSceneDecoratorStrategy<NavKey>(
                             tabs = navigator.tabs,
                             currentTab = { navigator.currentTab },
                             onTabSelected = { navigator.switchTab(it) },
-                            iconFor = { route ->
-                                when (route) {
-                                    PokedexList -> Icons.Default.Home
-                                    MovesList -> Icons.AutoMirrored.Filled.List
-                                    TypesList -> Icons.Default.Star
-                                    SearchHome -> Icons.Default.Search
-                                    else -> Icons.Default.Home
-                                }
-                            },
-                            labelFor = { route ->
-                                when (route) {
-                                    PokedexList -> "Pokédex"
-                                    MovesList -> "Moves"
-                                    TypesList -> "Types"
-                                    SearchHome -> "Search"
-                                    else -> route.toString()
-                                }
-                            },
+                            iconFor = { route -> destinationsByRoute.getValue(route).icon },
+                            labelFor = { route -> destinationsByRoute.getValue(route).label },
                         )
                     }
                     val listDetailStrategy = rememberListDetailSceneStrategy<NavKey>()
